@@ -38,6 +38,24 @@ pub async fn gitlab_load_variables(
 }
 
 #[tauri::command]
+pub async fn gitlab_create_variable(
+    token: String,
+    group_url: String,
+    payload: crate::gitlab::GitlabVariableInput,
+) -> crate::gitlab::GitlabVariableActionResult {
+    crate::gitlab::create_variable(token, group_url, payload).await
+}
+
+#[tauri::command]
+pub async fn gitlab_update_variable(
+    token: String,
+    group_url: String,
+    payload: crate::gitlab::GitlabVariableInput,
+) -> crate::gitlab::GitlabVariableActionResult {
+    crate::gitlab::update_variable(token, group_url, payload).await
+}
+
+#[tauri::command]
 pub async fn gitlab_list_projects(token: String, group_url: String) -> crate::gitlab::GitlabProjectsResult {
     crate::gitlab::list_projects(token, group_url).await
 }

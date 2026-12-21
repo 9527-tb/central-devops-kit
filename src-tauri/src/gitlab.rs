@@ -183,6 +183,142 @@ pub struct GitlabJobsResult {
     pub jobs: Vec<GitlabJobRow>,
 }
 
+#[derive(serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GitlabVariableInput {
+    pub key: String,
+    pub value: String,
+    pub environment_scope: String,
+    #[serde(default)]
+    pub variable_type: String,
+    #[serde(default)]
+    pub is_protected: bool,
+    #[serde(default)]
+    pub is_masked: bool,
+    #[serde(default)]
+    pub expanded: bool,
+    #[serde(default)]
+    pub description: String,
+}
+
+#[derive(Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GitlabVariableActionResult {
+    pub status: String,
+    pub code: String,
+    pub message: String,
+    pub variable: Option<GitlabVariableRow>,
+}
+
+impl GitlabVariableActionResult {
+    fn fail(code: &str, message: impl Into<String>) -> Self {
+        Self {
+            status: "failed".into(),
+            code: code.into(),
+            message: message.into(),
+            variable: None,
+        }
+    }
+
+    fn from_load(result: GitlabLoadResult) -> Self {
+        Self {
+            status: result.status,
+            code: result.code,
+            message: result.message,
+            variable: None,
+        }
+    }
+}
+
+pub async fn create_variable(
+    token: String,
+    group_url: String,
+    payload: GitlabVariableInput,
+) -> GitlabVariableActionResult {
+    let key = payload.key.trim().to_string();
+    if key.is_empty() {
+        return GitlabVariableActionResult::fail("bad_key", "");
+    }
+    if payload.value.trim().is_empty() {
+        return GitlabVariableActionResult::fail("bad_value", "");
+    }
+    let connected = match connect(&token, &group_url).await {
+        Ok(value) => value,
+        Err(result) => return GitlabVariableActionResult::from_load(result),
+    };
+    match post_group_variable(
+        &connected.client,
+        &connected.token,
+        &connected.origin,
+        connected.group_id,
+        &GitlabVariableInput {
+            key,
+            ..payload
+        },
+    )
+    .await
+    {
+        Ok(row) => GitlabVariableActionResult {
+            status: "ok".into(),
+            code: String::new(),
+            message: String::new(),
+            variable: Some(row),
+        },
+        Err(error) => {
+            let (status, code, message) = action_error(error);
+            GitlabVariableActionResult {
+                status,
+                code,
+                message,
+                variable: None,
+            }
+        }
+    }
+}
+
+pub async fn update_variable(
+    token: String,
+    group_url: String,
+    payload: GitlabVariableInput,
+) -> GitlabVariableActionResult {
+    let key = payload.key.trim().to_string();
+    if key.is_empty() {
+        return GitlabVariableActionResult::fail("bad_key", "");
+    }
+    let connected = match connect(&token, &group_url).await {
+        Ok(value) => value,
+        Err(result) => return GitlabVariableActionResult::from_load(result),
+    };
+    match put_group_variable(
+        &connected.client,
+        &connected.token,
+        &connected.origin,
+        connected.group_id,
+        &GitlabVariableInput {
+            key,
+            ..payload
+        },
+    )
+    .await
+    {
+        Ok(row) => GitlabVariableActionResult {
+            status: "ok".into(),
+            code: String::new(),
+            message: String::new(),
+            variable: Some(row),
+        },
+        Err(error) => {
+            let (status, code, message) = action_error(error);
+            GitlabVariableActionResult {
+                status,
+                code,
+                message,
+                variable: None,
+            }
+        }
+    }
+}
+
 pub async fn list_projects(token: String, group_url: String) -> GitlabProjectsResult {
     let connected = match connect(&token, &group_url).await {
         Ok(value) => value,
@@ -906,6 +1042,115 @@ fn map_variable(raw: RawVariable) -> GitlabVariableRow {
         environment_scope: if scope.is_empty() { "*".into() } else { scope },
         description: raw.description.unwrap_or_default(),
     }
+}
+
+fn encode_path_segment(raw: &str) -> String {
+    let mut out = String::with_capacity(raw.len());
+    for byte in raw.bytes() {
+        match byte {
+            b'A'..=b'Z' | b'a'..=b'z' | b'0'..=b'9' | b'-' | b'_' | b'.' | b'~' => {
+                out.push(byte as char)
+            }
+            _ => out.push_str(&format!("%{byte:02X}")),
+        }
+    }
+    out
+}
+
+fn normalized_scope(raw: &str) -> String {
+    let scope = raw.trim();
+    if scope.is_empty() { "*".into() } else { scope.to_string() }
+}
+
+fn variable_request_body(payload: &GitlabVariableInput, include_key: bool, include_value: bool) -> String {
+    let mut map = serde_json::Map::new();
+    if include_key {
+        map.insert("key".into(), serde_json::json!(payload.key));
+    }
+    if include_value {
+        map.insert("value".into(), serde_json::json!(payload.value));
+    }
+    map.insert("protected".into(), serde_json::json!(payload.is_protected));
+    map.insert("masked".into(), serde_json::json!(payload.is_masked));
+    let variable_type = if payload.variable_type.trim().is_empty() {
+        "env_var"
+    } else {
+        payload.variable_type.trim()
+    };
+    map.insert("variable_type".into(), serde_json::json!(variable_type));
+    map.insert(
+        "environment_scope".into(),
+        serde_json::json!(normalized_scope(&payload.environment_scope)),
+    );
+    map.insert("description".into(), serde_json::json!(payload.description));
+    map.insert("raw".into(), serde_json::json!(!payload.expanded));
+    serde_json::Value::Object(map).to_string()
+}
+
+async fn post_group_variable(
+    client: &reqwest::Client,
+    token: &str,
+    origin: &str,
+    group_id: u64,
+    payload: &GitlabVariableInput,
+) -> Result<GitlabVariableRow, ApiError> {
+    let url = format!("{origin}/api/v4/groups/{group_id}/variables");
+    let body = variable_request_body(payload, true, true);
+    send_json(client, token, reqwest::Method::POST, &url, &[], &body).await
+}
+
+async fn put_group_variable(
+    client: &reqwest::Client,
+    token: &str,
+    origin: &str,
+    group_id: u64,
+    payload: &GitlabVariableInput,
+) -> Result<GitlabVariableRow, ApiError> {
+    let encoded = encode_path_segment(&payload.key);
+    let url = format!("{origin}/api/v4/groups/{group_id}/variables/{encoded}");
+    let scope = normalized_scope(&payload.environment_scope);
+    let query = if scope == "*" {
+        Vec::new()
+    } else {
+        vec![("filter[environment_scope]", scope.as_str())]
+    };
+    let include_value = !payload.value.trim().is_empty();
+    let body = variable_request_body(payload, false, include_value);
+    send_json(client, token, reqwest::Method::PUT, &url, &query, &body).await
+}
+
+async fn send_json(
+    client: &reqwest::Client,
+    token: &str,
+    method: reqwest::Method,
+    url: &str,
+    query: &[(&str, &str)],
+    body: &str,
+) -> Result<GitlabVariableRow, ApiError> {
+    let response = client
+        .request(method, url)
+        .header("PRIVATE-TOKEN", token)
+        .header("Accept", "application/json")
+        .header("Content-Type", "application/json")
+        .query(query)
+        .body(body.to_string())
+        .send()
+        .await
+        .map_err(|err| ApiError::Network(err.to_string()))?;
+    let status = response.status().as_u16();
+    let body = response
+        .text()
+        .await
+        .map_err(|err| ApiError::Network(err.to_string()))?;
+    let http = HttpText {
+        status,
+        next_page: None,
+        total: None,
+        body,
+    };
+    ensure_ok(&http)?;
+    let raw: RawVariable = serde_json::from_str(&http.body).map_err(|_| ApiError::BadResponse)?;
+    Ok(map_variable(raw))
 }
 
 async fn get_text(

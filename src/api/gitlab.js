@@ -8,6 +8,14 @@ export function loadGitlabVariables(token, groupUrl, page = 1) {
   return invokeSafe("gitlab_load_variables", { token, groupUrl, page });
 }
 
+export function createGitlabVariable(token, groupUrl, payload) {
+  return invokeSafe("gitlab_create_variable", { token, groupUrl, payload });
+}
+
+export function updateGitlabVariable(token, groupUrl, payload) {
+  return invokeSafe("gitlab_update_variable", { token, groupUrl, payload });
+}
+
 export function listGitlabProjects(token, groupUrl) {
   return invokeSafe("gitlab_list_projects", { token, groupUrl });
 }
