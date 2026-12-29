@@ -180,16 +180,20 @@ pub fn mysql_proxy_save_config(config: crate::mysql_proxy::MysqlProxyConfig) -> 
 }
 
 #[tauri::command]
-pub fn mysql_proxy_start(
+pub async fn mysql_proxy_start(
     app: tauri::AppHandle,
     config: crate::mysql_proxy::MysqlProxyConfig,
 ) -> Result<crate::mysql_proxy::MysqlProxyStatus, String> {
-    crate::mysql_proxy::start(Some(app), config)
+    tauri::async_runtime::spawn_blocking(move || crate::mysql_proxy::start(Some(app), config))
+        .await
+        .map_err(|e| format!("启动代理任务失败：{e}"))?
 }
 
 #[tauri::command]
-pub fn mysql_proxy_stop(app: tauri::AppHandle) -> Result<crate::mysql_proxy::MysqlProxyStatus, String> {
-    crate::mysql_proxy::stop(Some(&app))
+pub async fn mysql_proxy_stop(app: tauri::AppHandle) -> Result<crate::mysql_proxy::MysqlProxyStatus, String> {
+    tauri::async_runtime::spawn_blocking(move || crate::mysql_proxy::stop(Some(&app)))
+        .await
+        .map_err(|e| format!("停止代理任务失败：{e}"))?
 }
 
 #[tauri::command]

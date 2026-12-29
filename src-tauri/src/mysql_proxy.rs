@@ -33,10 +33,6 @@ pub struct MysqlProxyConfig {
     #[serde(default)]
     pub port: u16,
     #[serde(default)]
-    pub user: String,
-    #[serde(default)]
-    pub database: String,
-    #[serde(default)]
     pub ssl_ca: String,
     #[serde(default)]
     pub ssl_cert: String,
@@ -72,8 +68,6 @@ impl Default for MysqlProxyConfig {
             listen_port: 0,
             host: String::new(),
             port: 0,
-            user: String::new(),
-            database: String::new(),
             ssl_ca: String::new(),
             ssl_cert: String::new(),
             ssl_key: String::new(),
@@ -153,10 +147,15 @@ fn now_hms() -> String {
         .duration_since(UNIX_EPOCH)
         .map(|d| d.as_secs())
         .unwrap_or(0);
-    // 本地时区偏移用 libc localtime，失败则退回 UTC。
+    // 本地时区用平台的 localtime。Windows 没有 localtime_r，要用 localtime_s。
     let mut tm: libc::tm = unsafe { std::mem::zeroed() };
     let t = secs as libc::time_t;
+    #[cfg(unix)]
     let ok = unsafe { !libc::localtime_r(&t, &mut tm).is_null() };
+    #[cfg(windows)]
+    let ok = unsafe { libc::localtime_s(&mut tm, &t) == 0 };
+    #[cfg(not(any(unix, windows)))]
+    let ok = false;
     if ok {
         format!("{:02}:{:02}:{:02}", tm.tm_hour, tm.tm_min, tm.tm_sec)
     } else {
@@ -335,6 +334,11 @@ fn start_tunnel(app: Option<&AppHandle>, config: &MysqlProxyConfig) -> Result<Tu
 
     let deadline = std::time::Instant::now() + Duration::from_secs(60);
     loop {
+        if EXITING.load(Ordering::SeqCst) {
+            let mut tunnel = TunnelProc { child };
+            stop_tunnel(&mut tunnel);
+            return Err("应用正在退出，已取消启动".into());
+        }
         if let Ok(Some(status)) = child.try_wait() {
             thread::sleep(Duration::from_millis(200));
             let detail = output.lock().map(|s| s.trim().to_string()).unwrap_or_default();
@@ -386,7 +390,25 @@ fn stop_tunnel(tunnel: &mut TunnelProc) {
     let _ = tunnel.child.wait();
 }
 
+static STARTING: AtomicBool = AtomicBool::new(false);
+static EXITING: AtomicBool = AtomicBool::new(false);
+
+struct StartGuard;
+
+impl Drop for StartGuard {
+    fn drop(&mut self) {
+        STARTING.store(false, Ordering::SeqCst);
+    }
+}
+
 pub fn shutdown_on_exit() {
+    EXITING.store(true, Ordering::SeqCst);
+    let _ = stop(None);
+    // 后台启动中的隧道在退出时也要清理。
+    let deadline = std::time::Instant::now() + Duration::from_secs(5);
+    while STARTING.load(Ordering::SeqCst) && std::time::Instant::now() < deadline {
+        thread::sleep(Duration::from_millis(20));
+    }
     let _ = stop(None);
 }
 
@@ -437,6 +459,25 @@ fn validate(config: &MysqlProxyConfig) -> Result<(), String> {
 }
 
 pub fn start(app: Option<AppHandle>, config: MysqlProxyConfig) -> Result<MysqlProxyStatus, String> {
+    if STARTING
+        .compare_exchange(false, true, Ordering::SeqCst, Ordering::SeqCst)
+        .is_err()
+    {
+        return Err("代理正在启动，请稍候".into());
+    }
+    let _guard = StartGuard;
+    if EXITING.load(Ordering::SeqCst) {
+        return Err("应用正在退出，已取消启动".into());
+    }
+    let result = start_inner(app, config);
+    if EXITING.load(Ordering::SeqCst) {
+        let _ = stop(None);
+        return Err("应用正在退出，已取消启动".into());
+    }
+    result
+}
+
+fn start_inner(app: Option<AppHandle>, config: MysqlProxyConfig) -> Result<MysqlProxyStatus, String> {
     validate(&config)?;
     {
         let hub = HUB.lock().map_err(|_| "代理状态锁定失败".to_string())?;
@@ -519,13 +560,6 @@ pub fn start(app: Option<AppHandle>, config: MysqlProxyConfig) -> Result<MysqlPr
     } else {
         push_log(app.as_ref(), "warn", "上游 SSL 已关闭，按明文转发 MySQL 协议。");
     }
-    if !config.user.trim().is_empty() || !config.database.trim().is_empty() {
-        push_log(app.as_ref(),
-            "out",
-            "用户名、密码和数据库只作记录，代理不会改写登录，认证仍由连接方完成。",
-        );
-    }
-
     let remote_port = upstream_port;
     let remote_host = upstream_host;
     let app_loop = app.clone();
@@ -1415,14 +1449,25 @@ mod tests {
     }
 
     #[test]
+    fn loads_legacy_config_with_login_notes() {
+        let cfg: MysqlProxyConfig = serde_json::from_str(
+            r#"{"listenHost":"127.0.0.1","listenPort":14001,"host":"10.0.0.8","port":14003,"user":"legacy","database":"legacy_db","password":"legacy"}"#,
+        ).expect("legacy config should load");
+        assert_eq!(cfg.listen_port, 14001);
+        assert_eq!(cfg.host, "10.0.0.8");
+        assert_eq!(cfg.port, 14003);
+        let saved = serde_json::to_value(&cfg).unwrap();
+        assert!(saved.get("user").is_none());
+        assert!(saved.get("database").is_none());
+    }
+
+    #[test]
     fn tunnel_command_uses_configured_values() {
         let config = MysqlProxyConfig {
             listen_host: "127.0.0.1".into(),
             listen_port: 14001,
             host: "10.0.0.8".into(),
             port: 3307,
-            user: String::new(),
-            database: String::new(),
             ssl_ca: String::new(),
             ssl_cert: String::new(),
             ssl_key: String::new(),
@@ -1486,8 +1531,6 @@ mod tests {
             listen_port: 13306,
             host: "127.0.0.1".into(),
             port: 13307,
-            user: "app".into(),
-            database: "".into(),
             ssl_ca: cert_dir.join("server-ca.pem").display().to_string(),
             ssl_cert: cert_dir.join("client-cert.pem").display().to_string(),
             ssl_key: cert_dir.join("client-key.pem").display().to_string(),

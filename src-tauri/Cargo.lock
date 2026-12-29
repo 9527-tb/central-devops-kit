@@ -480,7 +480,7 @@ dependencies = [
 
 [[package]]
 name = "central-devops-kit"
-version = "0.0.15"
+version = "0.0.16"
 dependencies = [
  "libc",
  "reqwest 0.12.28",
