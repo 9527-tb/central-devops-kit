@@ -13,6 +13,7 @@ import GitlabVariablesView from "./views/GitlabVariablesView.vue";
 import GitlabPipelinesView from "./views/GitlabPipelinesView.vue";
 import GcpWhitelistView from "./views/GcpWhitelistView.vue";
 import PortsView from "./views/PortsView.vue";
+import MysqlProxyView from "./views/MysqlProxyView.vue";
 import {createTranslator} from "./i18n/index.js";
 
 const t = createTranslator(locale);
@@ -86,6 +87,9 @@ onBeforeUnmount(() => {
 					</div>
 					<div v-if="mode === 'ports'" class="app-view">
 						<PortsView/>
+					</div>
+					<div v-if="mode === 'mysqlProxy'" class="app-view">
+						<MysqlProxyView/>
 					</div>
 					<div v-if="mode === 'settings'" class="app-view">
 						<SettingsView/>

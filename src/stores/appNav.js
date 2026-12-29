@@ -6,17 +6,19 @@
 import { computed, ref } from "vue";
 import { settingsPage } from "./settings.js";
 
-/** @typedef {"home" | "gitlab" | "pipeline" | "gcp" | "ports" | "settings"} AppMode */
+/** @typedef {"home" | "gitlab" | "pipeline" | "gcp" | "ports" | "mysqlProxy" | "settings"} AppMode */
 
 /** 启动时打开左侧第一个功能。 */
 export const gitlabPage = ref(false);
 export const pipelinePage = ref(false);
 export const gcpPage = ref(false);
 export const portsPage = ref(true);
+export const mysqlProxyPage = ref(false);
 
 export const appMode = computed(() => {
   if (settingsPage.value) return "settings";
   if (portsPage.value) return "ports";
+  if (mysqlProxyPage.value) return "mysqlProxy";
   if (gcpPage.value) return "gcp";
   if (pipelinePage.value) return "pipeline";
   if (gitlabPage.value) return "gitlab";
@@ -29,6 +31,7 @@ export function goHome() {
   pipelinePage.value = false;
   gcpPage.value = false;
   portsPage.value = false;
+  mysqlProxyPage.value = false;
 }
 
 export function goGitlab() {
@@ -36,6 +39,7 @@ export function goGitlab() {
   pipelinePage.value = false;
   gcpPage.value = false;
   portsPage.value = false;
+  mysqlProxyPage.value = false;
   gitlabPage.value = true;
 }
 
@@ -44,6 +48,7 @@ export function goPipeline() {
   gitlabPage.value = false;
   gcpPage.value = false;
   portsPage.value = false;
+  mysqlProxyPage.value = false;
   pipelinePage.value = true;
 }
 
@@ -52,6 +57,7 @@ export function goGcp() {
   gitlabPage.value = false;
   pipelinePage.value = false;
   portsPage.value = false;
+  mysqlProxyPage.value = false;
   gcpPage.value = true;
 }
 
@@ -60,6 +66,7 @@ export function goPorts() {
   gitlabPage.value = false;
   pipelinePage.value = false;
   gcpPage.value = false;
+  mysqlProxyPage.value = false;
   portsPage.value = true;
 }
 
@@ -68,5 +75,15 @@ export function goSettings() {
   pipelinePage.value = false;
   gcpPage.value = false;
   portsPage.value = false;
+  mysqlProxyPage.value = false;
   settingsPage.value = true;
+}
+
+export function goMysqlProxy() {
+  settingsPage.value = false;
+  gitlabPage.value = false;
+  pipelinePage.value = false;
+  gcpPage.value = false;
+  portsPage.value = false;
+  mysqlProxyPage.value = true;
 }

@@ -7,6 +7,7 @@
 mod commands;
 mod gcp;
 mod gitlab;
+mod mysql_proxy;
 mod platform;
 mod ports;
 mod settings;
@@ -77,10 +78,20 @@ pub fn run() {
             commands::gcp_save_whitelist_files,
             commands::gcp_fetch_whitelist,
             commands::gcp_apply_whitelist,
+            commands::mysql_proxy_load_config,
+            commands::mysql_proxy_save_config,
+            commands::mysql_proxy_start,
+            commands::mysql_proxy_stop,
+            commands::mysql_proxy_status,
+            commands::mysql_proxy_logs,
+            commands::mysql_proxy_clear_logs,
         ])
         .build(tauri::generate_context!())
         .expect("error while building tauri application")
         .run(|app_handle, event| {
+            if matches!(event, tauri::RunEvent::Exit) {
+                crate::mysql_proxy::shutdown_on_exit();
+            }
             #[cfg(target_os = "macos")]
             if let tauri::RunEvent::Reopen { .. } = &event {
                 tray::show_main_window(app_handle);

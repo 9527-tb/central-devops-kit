@@ -4,8 +4,8 @@
 -->
 <script setup>
 import { computed, inject } from "vue";
-import { ApiOutlined, CloudDownloadOutlined, DeploymentUnitOutlined, GitlabOutlined, GoogleOutlined, SettingOutlined } from "@antdv-next/icons";
-import { appMode, goGcp, goGitlab, goPipeline, goPorts, goSettings } from "../../stores/appNav.js";
+import { ApiOutlined, CloudDownloadOutlined, DatabaseOutlined, DeploymentUnitOutlined, GitlabOutlined, GoogleOutlined, SettingOutlined } from "@antdv-next/icons";
+import { appMode, goGcp, goGitlab, goMysqlProxy, goPipeline, goPorts, goSettings } from "../../stores/appNav.js";
 
 defineProps({
   t: { type: Function, required: true },
@@ -45,6 +45,12 @@ const items = computed(() => [
     title: "gcpWhiteList",
     icon: GoogleOutlined,
     onClick: goGcp,
+  },
+  {
+    id: "mysqlProxy",
+    title: "mysqlProxyTitle",
+    icon: DatabaseOutlined,
+    onClick: goMysqlProxy,
   },
   {
     id: "settings",

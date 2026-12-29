@@ -22,6 +22,14 @@ reqwest = { version = "0.12" }
 tauri-plugin-process = "2.3.1"
 libc = "0.2"
 sysinfo = "0.33"
+tokio = { version = "1.55.1", features = ["net", "io-util", "rt-multi-thread", "macros", "sync", "time"] }
+tokio-rustls = { version = "0.26.6", default-features = false, features = ["ring", "tls12"] }
+rustls = { version = "0.23.49", default-features = false, features = ["ring", "std", "tls12"] }
+rustls-pemfile = "2.2.0"
+rustls-pki-types = "1.16.0"
+rustls-webpki = "0.103.17"
+rsa = "0.10.0"
+sha1 = "0.11.0"
 
 [target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
 tauri-plugin-updater = "2.10.1"

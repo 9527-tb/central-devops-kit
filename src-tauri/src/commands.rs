@@ -168,3 +168,41 @@ pub fn gcp_apply_whitelist(app: tauri::AppHandle, path: String, keys: Vec<String
     });
     crate::gcp::GcpApplyResult { code: "started".into() }
 }
+
+#[tauri::command]
+pub fn mysql_proxy_load_config() -> Result<crate::mysql_proxy::MysqlProxyConfig, String> {
+    crate::mysql_proxy::load_config()
+}
+
+#[tauri::command]
+pub fn mysql_proxy_save_config(config: crate::mysql_proxy::MysqlProxyConfig) -> Result<(), String> {
+    crate::mysql_proxy::save_config(&config)
+}
+
+#[tauri::command]
+pub fn mysql_proxy_start(
+    app: tauri::AppHandle,
+    config: crate::mysql_proxy::MysqlProxyConfig,
+) -> Result<crate::mysql_proxy::MysqlProxyStatus, String> {
+    crate::mysql_proxy::start(Some(app), config)
+}
+
+#[tauri::command]
+pub fn mysql_proxy_stop(app: tauri::AppHandle) -> Result<crate::mysql_proxy::MysqlProxyStatus, String> {
+    crate::mysql_proxy::stop(Some(&app))
+}
+
+#[tauri::command]
+pub fn mysql_proxy_status() -> crate::mysql_proxy::MysqlProxyStatus {
+    crate::mysql_proxy::status()
+}
+
+#[tauri::command]
+pub fn mysql_proxy_logs() -> Vec<crate::mysql_proxy::MysqlProxyLog> {
+    crate::mysql_proxy::logs()
+}
+
+#[tauri::command]
+pub fn mysql_proxy_clear_logs() {
+    crate::mysql_proxy::clear_logs()
+}
