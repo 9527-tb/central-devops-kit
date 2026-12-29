@@ -70,10 +70,8 @@ After the build, the workflow renames Tauri’s default asset names so the opera
 
 ## In-app updates
 
-The client reads these manifests in order:
+The client reads the manifest directly from GitHub:
 
-- `https://ghfast.top/https://github.com/9527-tb/central-devops-kit/releases/latest/download/latest.json`
-- `https://cdn.jsdelivr.net/gh/9527-tb/central-devops-kit@master/updater/latest.json`
 - `https://github.com/9527-tb/central-devops-kit/releases/latest/download/latest.json`
 
 Packages are verified with minisign. The repository secret `TAURI_SIGNING_PRIVATE_KEY` is the full contents of `~/.tauri/central-devops-kit.key`. The private key has no password. After a successful publish, the workflow rebuilds `latest.json` from the release assets and writes it back to `updater/latest.json`.

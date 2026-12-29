@@ -5,8 +5,7 @@
  *
  * 用法: node scripts/rebuild-latest-json.mjs v0.0.5
  *
- * 环境变量:
- *   CDK_UPDATE_DOWNLOAD_MIRROR=0  — 不改写下载 URL（默认经 ghfast 加速）
+ * 下载 URL 使用 GitHub Release 的 browser_download_url，不经过加速域名。
  */
 import { writeFileSync, readFileSync, mkdirSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -24,9 +23,6 @@ if (!tag) {
   process.exit(1);
 }
 
-const useDownloadMirror = process.env.CDK_UPDATE_DOWNLOAD_MIRROR !== "0";
-const DOWNLOAD_MIRROR_PREFIX = "https://ghfast.top/";
-
 const repo =
   process.env.GITHUB_REPOSITORY ||
   execFileSync("gh", ["repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner"], {
@@ -35,12 +31,6 @@ const repo =
 
 function ghJson(args) {
   return JSON.parse(execFileSync("gh", args, { encoding: "utf8" }));
-}
-
-function mirrorUrl(url) {
-  if (!useDownloadMirror) return url;
-  if (url.startsWith(DOWNLOAD_MIRROR_PREFIX)) return url;
-  return `${DOWNLOAD_MIRROR_PREFIX}${url}`;
 }
 
 /** @param {string} name @param {Map<string, any>} byName */
@@ -67,7 +57,7 @@ function platformEntries(name, byName) {
     { stdio: "pipe" },
   );
   const signature = readFileSync(sigPath, "utf8").trim();
-  return { url: mirrorUrl(asset.browser_download_url), signature };
+  return { url: asset.browser_download_url, signature };
 }
 
 const release = ghJson(["api", `repos/${repo}/releases/tags/${tag}`]);
@@ -139,7 +129,7 @@ try {
   });
   console.log(
     `[rebuild-latest-json] ${tag}: uploaded latest.json with ${Object.keys(platforms).length} platform keys` +
-      (useDownloadMirror ? " (download URLs via ghfast)" : ""),
+      " (direct GitHub download URLs)",
   );
 } finally {
   try {
