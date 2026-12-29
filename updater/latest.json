@@ -1,51 +1,51 @@
 {
-  "version": "0.0.18",
-  "notes": "## Central DevOps Kit v0.0.18\n\nAsset names include the operating system.\n\n- macOS Apple Silicon installer: `macOS_AppleSilicon.dmg`\n- macOS Intel installer: `macOS_Intel.dmg`\n- macOS updater packages: `macOS_*.app.tar.gz`\n- Windows installer: `Windows_x64_setup.exe`\n- Windows MSI installer: `Windows_x64.msi`\n- Linux Debian/Ubuntu package: `Linux_x64.deb`\n- Linux RPM package: `Linux_x64.rpm`\n- Linux AppImage: `Linux_x64.AppImage`\n\nThe app updater reads `latest.json` from this release.\n\n<!-- bust 1798534092209 -->\n",
-  "pub_date": "2026-12-29T08:48:12.209Z",
+  "version": "0.0.19",
+  "notes": "## Central DevOps Kit v0.0.19\n\nAsset names include the operating system.\n\n- macOS Apple Silicon installer: `macOS_AppleSilicon.dmg`\n- macOS Intel installer: `macOS_Intel.dmg`\n- macOS updater packages: `macOS_*.app.tar.gz`\n- Windows installer: `Windows_x64_setup.exe`\n- Windows MSI installer: `Windows_x64.msi`\n- Linux Debian/Ubuntu package: `Linux_x64.deb`\n- Linux RPM package: `Linux_x64.rpm`\n- Linux AppImage: `Linux_x64.AppImage`\n\nThe app updater reads `latest.json` from this release.\n\n<!-- bust 1798535410018 -->\n",
+  "pub_date": "2026-12-29T09:10:10.018Z",
   "platforms": {
     "darwin-aarch64": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_macOS_AppleSilicon.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVIycXMzWjN0cnk4NVpEbG52Vi9QVk00b2tIdjdTUmpSNFA5dUNQalZCcjJ5VzBZejFmTjNCMzdTQ2hOL2NxZXBLQWhEdkdWaWwzeDVXdDE2ZHRRUlEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODc4CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTgKR0ZHUGVISGVJQmFVV1Zjb0N6NnR5LzA4cEJVQUY3dUdpVzZHaFBWMEtzd1RmampRaEo2N1VEU01oeXQyZURtN0xsT2NSZEpSSTQ4STdPcXlmMVVGQ3c9PQo="
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_macOS_AppleSilicon.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVdBbFF5QTVic3lkQUtvNE1XNXZzNy9URDFoVitsWFgyTFRoZGZ6NUVGcEJIZzQrWC9sRmE0UlA2S0lIbGxpVFk5UVlaSWw1TlI4K00yZmladkNGTXdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0ODg1CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTkKMUFFaFlzTFlNOG9LaXYyMHNEaWZmRzdFWFEvUmZzWGZKM0F5OGJZRGpSSkJiTXBkU0FnTG1zaVJrTkVCdjJzbGJidUNURnovQkw2NGxGU3RlOFU5Q0E9PQo="
     },
     "darwin-aarch64-app": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_macOS_AppleSilicon.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVIycXMzWjN0cnk4NVpEbG52Vi9QVk00b2tIdjdTUmpSNFA5dUNQalZCcjJ5VzBZejFmTjNCMzdTQ2hOL2NxZXBLQWhEdkdWaWwzeDVXdDE2ZHRRUlEwPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODc4CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTgKR0ZHUGVISGVJQmFVV1Zjb0N6NnR5LzA4cEJVQUY3dUdpVzZHaFBWMEtzd1RmampRaEo2N1VEU01oeXQyZURtN0xsT2NSZEpSSTQ4STdPcXlmMVVGQ3c9PQo="
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_macOS_AppleSilicon.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVdBbFF5QTVic3lkQUtvNE1XNXZzNy9URDFoVitsWFgyTFRoZGZ6NUVGcEJIZzQrWC9sRmE0UlA2S0lIbGxpVFk5UVlaSWw1TlI4K00yZmladkNGTXdVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0ODg1CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTkKMUFFaFlzTFlNOG9LaXYyMHNEaWZmRzdFWFEvUmZzWGZKM0F5OGJZRGpSSkJiTXBkU0FnTG1zaVJrTkVCdjJzbGJidUNURnovQkw2NGxGU3RlOFU5Q0E9PQo="
     },
     "darwin-x86_64": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_macOS_Intel.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVhFU1dMbzdJVXNZalRMRlM0c2kyOHN2WVArWEhCbmpzTHFiOW1XVkdSV3ZreDlQRVM0YnoveUlnaFdVSlRZY3pZdmZjOUFYV3pKTGNDRk1MZjZhdkFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0MDU3CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTgKbHNVb2RPeUF6c01ITTJPYmhnYlFFU09ZNUJKZFh3aUZ0czRxMTlLMGdLZmNpV1ZocVpkU1gxQ2NVYTRmb2FqRld2WXFOY2pWdk9Fc2FUdG5VVU02QkE9PQo="
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_macOS_Intel.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWVFZkJ5WWRsZnNDUzNKZ3V4Skk4RmZKR2t2Nk54bTZZcFlCNnVyelZScDdmaGhGcHR0V1V2VHhDMGRIcFdycWpibHVicUpyYlUwMVlxZ0pDN3BpRndnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM1MzY0CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTkKQk16eTg0M0JiTTYycXU4VzJRb1BZT01NMVJwK0w4bUtmWld2dm1paXlTdDJrcnFqNHRYRkxJQi9JT2RHUkF0WDc4R29yTzhObnYyVTVGS2FyR1pDQlE9PQo="
     },
     "darwin-x86_64-app": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_macOS_Intel.app.tar.gz",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVhFU1dMbzdJVXNZalRMRlM0c2kyOHN2WVArWEhCbmpzTHFiOW1XVkdSV3ZreDlQRVM0YnoveUlnaFdVSlRZY3pZdmZjOUFYV3pKTGNDRk1MZjZhdkFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0MDU3CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTgKbHNVb2RPeUF6c01ITTJPYmhnYlFFU09ZNUJKZFh3aUZ0czRxMTlLMGdLZmNpV1ZocVpkU1gxQ2NVYTRmb2FqRld2WXFOY2pWdk9Fc2FUdG5VVU02QkE9PQo="
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_macOS_Intel.app.tar.gz",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWVFZkJ5WWRsZnNDUzNKZ3V4Skk4RmZKR2t2Nk54bTZZcFlCNnVyelZScDdmaGhGcHR0V1V2VHhDMGRIcFdycWpibHVicUpyYlUwMVlxZ0pDN3BpRndnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM1MzY0CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LmFwcC50YXIuZ3oJdmVyc2lvbjowLjAuMTkKQk16eTg0M0JiTTYycXU4VzJRb1BZT01NMVJwK0w4bUtmWld2dm1paXlTdDJrcnFqNHRYRkxJQi9JT2RHUkF0WDc4R29yTzhObnYyVTVGS2FyR1pDQlE9PQo="
     },
     "windows-x86_64": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_Windows_x64_setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWZMbk9BN3pqMkpFWS9HSTJuU3J3SlhrN1FTbHMrY3g1bUdQMHpNQXpMTHNlWjg0YlFkV3pjSnluQTViMlBGN0VLU3ZWYWRTUXoxSkhnQjhic0ptNVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODkwCWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4wLjE4ClQveWJPREd3NTNVVHZqNDFtNUhCQzQ0d1NVY2lSV2l1bUwwa1duaGNORFZuYXJVdEtpN29mTWJMUDJEWWU5dEMxWjRBRUNGMEZOQmlkSzVzUWo5c0FnPT0K"
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_Windows_x64_setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVp4V1dTbjRXSzA3MVVjNTJhb01nMWZuTXp0Smh4Z3RvK3hiNUVsUnkxMjFHT25GMHBUanZGSmdrTlZKZHFReXFHcVcxSURneTlEVGNIM1hsbEtvZEFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0Njc1CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4wLjE5Cm96QjlFem9LQmtXUk51MEIwNkt6NEZkOGJhbUYzaWFOcXIxaVQ1aVBhdnlxangyTitPenJJZDhLdXZCT3RuK080VVpRenNIYTZaU2dITnRUeFVoTkJnPT0K"
     },
     "windows-x86_64-nsis": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_Windows_x64_setup.exe",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWZMbk9BN3pqMkpFWS9HSTJuU3J3SlhrN1FTbHMrY3g1bUdQMHpNQXpMTHNlWjg0YlFkV3pjSnluQTViMlBGN0VLU3ZWYWRTUXoxSkhnQjhic0ptNVF3PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODkwCWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOF94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4wLjE4ClQveWJPREd3NTNVVHZqNDFtNUhCQzQ0d1NVY2lSV2l1bUwwa1duaGNORFZuYXJVdEtpN29mTWJMUDJEWWU5dEMxWjRBRUNGMEZOQmlkSzVzUWo5c0FnPT0K"
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_Windows_x64_setup.exe",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVp4V1dTbjRXSzA3MVVjNTJhb01nMWZuTXp0Smh4Z3RvK3hiNUVsUnkxMjFHT25GMHBUanZGSmdrTlZKZHFReXFHcVcxSURneTlEVGNIM1hsbEtvZEFnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0Njc1CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOV94NjQtc2V0dXAuZXhlCXZlcnNpb246MC4wLjE5Cm96QjlFem9LQmtXUk51MEIwNkt6NEZkOGJhbUYzaWFOcXIxaVQ1aVBhdnlxangyTitPenJJZDhLdXZCT3RuK080VVpRenNIYTZaU2dITnRUeFVoTkJnPT0K"
     },
     "windows-x86_64-msi": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_Windows_x64.msi",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVpwaUtrekRsU0R6UVJvYUtlV0dxVTVYc2dVd0x6UndZL0pXZCtpTEd0ci93SjB4RFYvSVppOXNqeFhrbzJHUWR6WVE4Z3EzUUxPZjNsMUtFa3VCRHdrPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODkwCWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOF94NjRfZW4tVVMubXNpCXZlcnNpb246MC4wLjE4CjVsUDBLeXdaaEhkUnBZNS9vbmJBLzQvMEZVM0JHNzJBLzlmZ1I1NVRsRllOemJiZy9UVEYySXFVSlpLdFBHMFd2QVNBNnhKdFZVTndCaXRmWkFkT0JRPT0K"
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_Windows_x64.msi",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWRqNlczVWNqOHVNMDdOZUVMeTBibU15ZzlvVUpwZHJKSVRFaHAxWGVxTnl6VWVUY2NTc2xzdWpYSHFYSS8zTS9VZ2xXcVVJdGJ4NHBWcWw5dERNM3drPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0Njc2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOV94NjRfZW4tVVMubXNpCXZlcnNpb246MC4wLjE5CkpiWjhqdHZtVW1DSXkwUzF0MlltSGltaytpcmsxN2pNYytpbjl6cGZhMUdZNmtFUWtvdFFudk43aEZtYWV3UHlzZkEySjJZSnhxSjBPTGE1QkdwQkR3PT0K"
     },
     "linux-x86_64-deb": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_Linux_x64.deb",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWZqMHcxcS96NG5rSFh3V3dYK3dRYmI1Z1dFNlZ2K1BJdWVrWHZsWEtnY04wMFhCUDdNWTVmZDgraktZbnR6SGxldUp3TmpybTZJc0pSUHRsRXNMY3dRPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODg2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOF9hbWQ2NC5kZWIJdmVyc2lvbjowLjAuMTgKdWt4NGJtbmZCdGx1UFA5RUVEdHQ1bjRHaDIvajFBYWc3ZmRhUGQ4WHdlNFdzOE1QbDdET3NlMXhGVlBhMUxLOFJWV1RpTkg0ckhYS3Vhdjg3clBHQ0E9PQo="
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_Linux_x64.deb",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVFXTXcxa3YzOWloT2JOVk1mVXh6V3BXaGZwTWxFeTM3b0QrSERzYll5UkFsVzNqWjRsRWNHZ1pocVl4aWoweXQ0cFJKZVpTWTRrcGJCQzI3anY1U1FNPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0NjA2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOV9hbWQ2NC5kZWIJdmVyc2lvbjowLjAuMTkKV2VKK1FncW1SbkZEUVJJTHp3TXExcWxHaTM0QlZJVGlvMFJ1NmxKQ2xySlNEZTFvNm80eGwxNzFqbGdhc0FPR3FhaEd2L1Y4L3VERnh3NFNvZ2ovQkE9PQo="
     },
     "linux-x86_64": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_Linux_x64.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWVGT3FJcFpLenlpMmV1aGdXZnhUVXIzdHR1WmtpM0FLSk1HTk9CdjFkYUdTdlh1SlRLcjdVSENnMVZFR3VPdVlmbm9MdmhOdUZJeklBYldjSUJsb0FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODg2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOF9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMC4xOAo1N09RRjM4aFpBWTE0N1dqUUN1UDZFbGI5U3VVSm1aTm15QklTa3E5MFFDZDFOTGZnVmRZV2dSa1VjNTVHVEd4eXVGenl3am9oV1J3RXhZZzE2V2hDZz09Cg=="
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_Linux_x64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVJ5YTl1aTl5YXVwNG1FbjcrQzNzL0lyb09iemx2cU1iUDA4Y2VyQWV3QUZzcHhFV1BUSy9xL0pqelFkc0VSOVY5cS80YnhBUVZaemVaVWh6SUZjSndZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0NjA2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOV9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMC4xOQpTVmpkc1BROU1yRTRVQzZoZjE2OFJoRlRPbmhEMmIxQ3dFQ1B1SFZucTZvUUwxb21xSGg1OXZNMDZ2ZHJmb1VGaGhyVUZmTkpCWmpVVXJmeFpnbG9Cdz09Cg=="
     },
     "linux-x86_64-appimage": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_Linux_x64.AppImage",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWVGT3FJcFpLenlpMmV1aGdXZnhUVXIzdHR1WmtpM0FLSk1HTk9CdjFkYUdTdlh1SlRLcjdVSENnMVZFR3VPdVlmbm9MdmhOdUZJeklBYldjSUJsb0FVPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODg2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOF9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMC4xOAo1N09RRjM4aFpBWTE0N1dqUUN1UDZFbGI5U3VVSm1aTm15QklTa3E5MFFDZDFOTGZnVmRZV2dSa1VjNTVHVEd4eXVGenl3am9oV1J3RXhZZzE2V2hDZz09Cg=="
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_Linux_x64.AppImage",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVJ5YTl1aTl5YXVwNG1FbjcrQzNzL0lyb09iemx2cU1iUDA4Y2VyQWV3QUZzcHhFV1BUSy9xL0pqelFkc0VSOVY5cS80YnhBUVZaemVaVWh6SUZjSndZPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0NjA2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0XzAuMC4xOV9hbWQ2NC5BcHBJbWFnZQl2ZXJzaW9uOjAuMC4xOQpTVmpkc1BROU1yRTRVQzZoZjE2OFJoRlRPbmhEMmIxQ3dFQ1B1SFZucTZvUUwxb21xSGg1OXZNMDZ2ZHJmb1VGaGhyVUZmTkpCWmpVVXJmeFpnbG9Cdz09Cg=="
     },
     "linux-x86_64-rpm": {
-      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.18/Central-DevOps-Kit_0.0.18_Linux_x64.rpm",
-      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYWZDNzNmNm9YbXlabURuLzMyTldsb2ZOekZZNEdqTGp0Q3BYano1UExkenBuSk0yZkRMeENLVDcyaWZXejRkb0Q2bDZyVnl5bFl2NDdlcCtqdmd5aWc4PQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTMzODg2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LTAuMC4xOC0xLng4Nl82NC5ycG0JdmVyc2lvbjowLjAuMTgKanRnaEpVckdMamczblhnUVo4NWs0dklzbXdNa2NMQVNuS3RCTFg2STFyVlVoZE5oY2hpa0lLL000VE0zRzg2SnJBcTcyNC9kMERRRXhod3g4dmJLQWc9PQo="
+      "url": "https://github.com/9527-tb/central-devops-kit/releases/download/v0.0.19/Central-DevOps-Kit_0.0.19_Linux_x64.rpm",
+      "signature": "dW50cnVzdGVkIGNvbW1lbnQ6IHNpZ25hdHVyZSBmcm9tIHRhdXJpIHNlY3JldCBrZXkKUlVUVERjZVNjM05oYVlJcEFHb2ZPb3BOZFVxdEU1UExzdStzcWdKR0N1RnV6N1ZnWWRGTS9BNDZleVhPcVptT1B6bzI0OGtCa1FtR1JRbS80SkVJYmh6S1hIVXNPOEdOc2dnPQp0cnVzdGVkIGNvbW1lbnQ6IHRpbWVzdGFtcDoxNzk4NTM0NjA2CWZpbGU6Q2VudHJhbCBEZXZPcHMgS2l0LTAuMC4xOS0xLng4Nl82NC5ycG0JdmVyc2lvbjowLjAuMTkKMlRCdHJuaFJjaDdaZmVzeWZEenZobjR6amp1eWY1RVptNUJISDZheTd6UEJyallNcGFYRTZjdy8rTVhZNzA5RytSam15V0l2dTEvRFNMVi8waVE2QWc9PQo="
     }
   }
 }
